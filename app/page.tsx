@@ -213,7 +213,7 @@ const categories: ServiceCategory[] = [
       {
         title: "Sobrancelhas",
         services: [
-          { name: "Design de sobrancelhas", price: "R$ 40,00" },
+          { name: "Design de sobrancelhas", price: "R$ 48,00" },
           { name: "Aplicação de henna / tintura", price: "R$ 22,00" },
         ],
       },
@@ -225,7 +225,15 @@ const categories: ServiceCategory[] = [
     description: "Conheça os serviços desta categoria.",
     symbol: "☼",
     image: "/images/bronze.jpg",
-    groups: [],
+    groups: [
+      {
+        title: "Bronze",
+        services: [
+          { name: "Bronzeamento na máquina", price: "R$ 120,00" },
+          { name: "Makebronze", price: "R$ 150,00" },
+        ],
+      },
+    ],
   },
 ];
 
