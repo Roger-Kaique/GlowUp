@@ -2,7 +2,11 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import gsap from "gsap";
+import { useGSAP } from "@gsap/react";
 import { UiIcon, WhatsAppIcon, type IconName } from "../components/UiIcon";
+
+gsap.registerPlugin(useGSAP);
 
 type Service = {
   name: string;
@@ -24,6 +28,12 @@ type ServiceCategory = {
 };
 
 const WHATSAPP_NUMBER = "5531992273315";
+const SALON_ADDRESS =
+  "Alameda dos Sabiás, 665 - Loja 02 - Cabral, Contagem - MG, CEP 32146-024";
+const encodedSalonAddress = encodeURIComponent(SALON_ADDRESS);
+const salonMapsSearchUrl = `https://www.google.com/maps/search/?api=1&query=${encodedSalonAddress}`;
+const salonDirectionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${encodedSalonAddress}`;
+const salonMapEmbedUrl = `https://maps.google.com/maps?q=${encodedSalonAddress}&output=embed`;
 
 const categories: ServiceCategory[] = [
   {
@@ -263,6 +273,7 @@ function whatsappLink(message: string) {
 }
 
 export default function Home() {
+  const pageRef = useRef<HTMLElement>(null);
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [selectedCategory, setSelectedCategory] =
@@ -276,6 +287,119 @@ export default function Home() {
   const modalRef = useRef<HTMLElement>(null);
   const modalCloseRef = useRef<HTMLButtonElement>(null);
   const modalTriggerRef = useRef<HTMLElement | null>(null);
+
+  useGSAP(
+    () => {
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+      const select = gsap.utils.selector(pageRef);
+      const isMobile = window.matchMedia("(max-width: 650px)").matches;
+      const navLinks = isMobile ? [] : select(".navbar nav a");
+      const rise = isMobile ? 7 : 12;
+      const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
+
+      tl.fromTo(
+        select(".logo"),
+        { autoAlpha: 0, y: rise },
+        { autoAlpha: 1, y: 0, duration: 0.42, clearProps: "all" },
+        0
+      );
+
+      if (isMobile) {
+        tl.fromTo(
+          select(".mobile-menu-toggle"),
+          { autoAlpha: 0, y: rise },
+          { autoAlpha: 1, y: 0, duration: 0.38, clearProps: "all" },
+          0.08
+        );
+      } else {
+        tl.fromTo(
+          navLinks,
+          { autoAlpha: 0, y: rise * 0.65 },
+          {
+            autoAlpha: 1,
+            y: 0,
+            duration: 0.38,
+            stagger: 0.065,
+            clearProps: "all",
+          },
+          0.06
+        );
+      }
+
+      tl.fromTo(
+        select(".header-contact"),
+        { autoAlpha: 0, y: rise * 0.7 },
+        { autoAlpha: 1, y: 0, duration: 0.4, clearProps: "all" },
+        0.16
+      )
+        .fromTo(
+          select(".eyebrow"),
+          { autoAlpha: 0, y: rise * 0.7 },
+          { autoAlpha: 1, y: 0, duration: 0.36, clearProps: "all" },
+          0.52
+        )
+        .fromTo(
+          select(".hero-title-line > span"),
+          { autoAlpha: 0, yPercent: 108 },
+          {
+            autoAlpha: 1,
+            yPercent: 0,
+            duration: isMobile ? 0.48 : 0.56,
+            stagger: isMobile ? 0.075 : 0.1,
+            clearProps: "all",
+          },
+          0.64
+        )
+        .fromTo(
+          select(".hero-copy > p"),
+          { autoAlpha: 0, y: rise },
+          {
+            autoAlpha: 1,
+            y: 0,
+            duration: 0.38,
+            ease: "power2.out",
+            clearProps: "all",
+          },
+          0.98
+        )
+        .fromTo(
+          select(".hero-button"),
+          { autoAlpha: 0, y: rise * 0.75 },
+          { autoAlpha: 1, y: 0, duration: 0.38, clearProps: "all" },
+          1.12
+        )
+        .fromTo(
+          select(".image-shape"),
+          { clipPath: "inset(0% 0% 100% 0%)" },
+          {
+            clipPath: "inset(0% 0% 0% 0%)",
+            duration: isMobile ? 0.68 : 0.72,
+            ease: "power2.out",
+            clearProps: "clipPath",
+          },
+          1.46
+        )
+        .fromTo(
+          select(".hero-photo"),
+          { scale: isMobile ? 1.02 : 1.035 },
+          {
+            scale: 1,
+            duration: 0.75,
+            ease: "power2.out",
+            clearProps: "transform",
+          },
+          1.46
+        )
+        .fromTo(
+          select(".floating-note"),
+          { autoAlpha: 0, y: isMobile ? 6 : 9 },
+          { autoAlpha: 1, y: 0, duration: 0.38, clearProps: "all" },
+          1.5
+        );
+    },
+    { scope: pageRef, dependencies: [] }
+  );
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 30);
@@ -399,7 +523,7 @@ export default function Home() {
   }, [selectedCategory]);
 
   return (
-    <main>
+    <main ref={pageRef}>
       <header className={`navbar ${scrolled ? "navbar-active" : ""}${mobileMenuOpen ? " mobile-menu-open" : ""}`}>
         <div className="navbar-inner">
           <a href="#inicio" className="logo" aria-label="Glow Up Concept">
@@ -449,10 +573,15 @@ export default function Home() {
         <div className="hero-copy">
           <span className="eyebrow">GLOW UP CONCEPT · CABRAL</span>
 
-          <h1>
-            Seu momento
-            <br />
-            de <em>cuidar.</em>
+          <h1 className="hero-title">
+            <span className="hero-title-line">
+              <span>Seu momento</span>
+            </span>
+            <span className="hero-title-line">
+              <span>
+                de <em>cuidar.</em>
+              </span>
+            </span>
           </h1>
 
           <p>
@@ -709,6 +838,60 @@ export default function Home() {
           >
             <UiIcon name="chevronRight" size={20} />
           </button>
+        </div>
+      </section>
+
+      <section id="localizacao" className="location section">
+        <div className="location-copy">
+          <span className="section-label">04 — LOCALIZAÇÃO</span>
+          <h2>Onde estamos</h2>
+          <p className="location-description">
+            Estamos no Cabral, em Contagem. Será um prazer receber você.
+          </p>
+
+          <address className="location-address">
+            <span className="location-pin">
+              <UiIcon name="mapPin" size={20} />
+            </span>
+            <span>
+              Alameda dos Sabiás, 665
+              <br />
+              Loja 02 — Cabral
+              <br />
+              Contagem — MG, CEP 32146-024
+            </span>
+          </address>
+
+          <div className="location-actions">
+            <a
+              className="location-button location-button-primary"
+              href={salonDirectionsUrl}
+              target="_blank"
+              rel="noreferrer"
+            >
+              <UiIcon name="mapPin" size={17} />
+              Como chegar
+            </a>
+            <a
+              className="location-button location-button-secondary"
+              href={salonMapsSearchUrl}
+              target="_blank"
+              rel="noreferrer"
+            >
+              Ver no Google Maps
+              <UiIcon name="arrowUpRight" size={16} />
+            </a>
+          </div>
+        </div>
+
+        <div className="location-map">
+          <iframe
+            src={salonMapEmbedUrl}
+            title="Mapa do endereço da Glow Up Concept em Cabral, Contagem"
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+            allowFullScreen
+          />
         </div>
       </section>
 
