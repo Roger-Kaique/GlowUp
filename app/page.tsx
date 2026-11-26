@@ -2,6 +2,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { UiIcon, WhatsAppIcon, type IconName } from "../components/UiIcon";
 
 type Service = {
   name: string;
@@ -17,7 +18,7 @@ type ServiceCategory = {
   id: string;
   name: string;
   description: string;
-  symbol: string;
+  icon: IconName;
   image?: string;
   groups: ServiceGroup[];
 };
@@ -29,7 +30,7 @@ const categories: ServiceCategory[] = [
     id: "cabelos",
     name: "Cabelos",
     description: "Escovas, cortes, hidratação e coloração.",
-    symbol: "✳",
+    icon: "hair",
     image: "/images/cabelo.jpeg",
     groups: [
       {
@@ -82,7 +83,7 @@ const categories: ServiceCategory[] = [
     id: "unhas",
     name: "Unhas",
     description: "Alongamentos, esmaltação e cuidados.",
-    symbol: "✧",
+    icon: "nails",
     image: "/images/unha.jpg",
     groups: [
       {
@@ -133,7 +134,7 @@ const categories: ServiceCategory[] = [
     id: "estetica",
     name: "Estética e massagens",
     description: "Tratamentos faciais e massagens.",
-    symbol: "❋",
+    icon: "spa",
     image: "/images/massagem.jpg",
     groups: [
       {
@@ -157,7 +158,7 @@ const categories: ServiceCategory[] = [
     id: "depilacao",
     name: "Depilação",
     description: "Depilação tradicional e egípcia com linha.",
-    symbol: "❀",
+    icon: "wax",
     image: "/images/depilacao.jpg",
     groups: [
       {
@@ -207,7 +208,7 @@ const categories: ServiceCategory[] = [
     id: "sobrancelhas",
     name: "Sobrancelhas",
     description: "Design e realce do olhar.",
-    symbol: "♡",
+    icon: "brows",
     image: "/images/sobrancelha.jpg",
     groups: [
       {
@@ -223,7 +224,7 @@ const categories: ServiceCategory[] = [
     id: "bronze",
     name: "Bronze",
     description: "Conheça os serviços desta categoria.",
-    symbol: "☼",
+    icon: "sun",
     image: "/images/bronze.jpg",
     groups: [
       {
@@ -428,8 +429,7 @@ export default function Home() {
             aria-label={mobileMenuOpen ? "Fechar menu" : "Abrir menu"}
             onClick={() => setMobileMenuOpen((open) => !open)}
           >
-            <span />
-            <span />
+            <UiIcon name={mobileMenuOpen ? "close" : "menu"} size={20} />
           </button>
 
           <a
@@ -440,7 +440,7 @@ export default function Home() {
             rel="noreferrer"
             className="header-contact"
           >
-            Fale conosco
+            <WhatsAppIcon size={16} /> Fale conosco
           </a>
         </div>
       </header>
@@ -460,7 +460,7 @@ export default function Home() {
           </p>
 
           <a href="#servicos" className="hero-button">
-            Conheça nossos serviços <span aria-hidden="true">↓</span>
+            Conheça nossos serviços <UiIcon name="arrowDown" className="button-icon" />
           </a>
         </div>
 
@@ -475,7 +475,7 @@ export default function Home() {
           </div>
 
           <div className="floating-note">
-            <span>✳</span>
+            <UiIcon name="sparkle" size={25} />
             <p>
               Um momento
               <br />
@@ -487,7 +487,7 @@ export default function Home() {
         <div className="hero-bottom">
           <span>Cabral · Contagem</span>
           <a href="#sobre" className="scroll">
-            Role para descobrir <i>↓</i>
+            Role para descobrir <UiIcon name="arrowDown" className="scroll-icon" />
           </a>
         </div>
       </section>
@@ -514,7 +514,7 @@ export default function Home() {
           </p>
 
           <a href="#servicos" className="text-link">
-            Explore nossos serviços <span aria-hidden="true">↗</span>
+            Explore nossos serviços <UiIcon name="arrowUpRight" className="button-icon" />
           </a>
         </div>
       </section>
@@ -571,7 +571,7 @@ export default function Home() {
                     {String(index + 1).padStart(2, "0")}
                   </span>
                   <span className="service-symbol" aria-hidden="true">
-                    {category.symbol}
+                    <UiIcon name={category.icon} size={54} />
                   </span>
                   <span className="service-art-name">{category.name}</span>
                 </span>
@@ -584,7 +584,7 @@ export default function Home() {
                 </span>
 
                 <span className="service-arrow" aria-hidden="true">
-                  ↗
+                  <UiIcon name="arrowUpRight" size={17} />
                 </span>
               </button>
             ))}
@@ -698,7 +698,7 @@ export default function Home() {
             disabled={currentSpaceOffset === 5 || currentSpaceOffset === 12}
             aria-label="Foto anterior"
           >
-            <span aria-hidden="true">‹</span>
+            <UiIcon name="chevronLeft" size={20} />
           </button>
           <button
             type="button"
@@ -707,7 +707,7 @@ export default function Home() {
             disabled={currentSpaceOffset === 5 || currentSpaceOffset === 12}
             aria-label="Próxima foto"
           >
-            <span aria-hidden="true">›</span>
+            <UiIcon name="chevronRight" size={20} />
           </button>
         </div>
       </section>
@@ -733,7 +733,7 @@ export default function Home() {
           rel="noreferrer"
           className="contact-button"
         >
-          Fale com a Glow Up <span aria-hidden="true">↗</span>
+          <WhatsAppIcon size={18} /> Fale com a Glow Up
         </a>
 
         <div className="contact-footer">
@@ -746,7 +746,7 @@ export default function Home() {
             target="_blank"
             rel="noreferrer"
           >
-            WhatsApp
+            <WhatsAppIcon size={16} /> WhatsApp
           </a>
         </div>
       </section>
@@ -784,7 +784,7 @@ export default function Home() {
                 onClick={() => setSelectedCategory(null)}
                 aria-label="Fechar lista de serviços"
               >
-                ×
+                <UiIcon name="close" size={19} />
               </button>
             </div>
 
@@ -806,7 +806,7 @@ export default function Home() {
                 ))
               ) : (
                 <div className="no-prices">
-                  <span aria-hidden="true">✧</span>
+                  <UiIcon name="sparkle" size={34} />
                   <h3>Informações em breve</h3>
                   <p>
                     Os serviços e valores desta categoria ainda não constam
@@ -831,7 +831,7 @@ export default function Home() {
                 rel="noreferrer"
                 className="modal-contact"
               >
-                Consultar pelo WhatsApp ↗
+                <WhatsAppIcon size={17} /> Consultar pelo WhatsApp
               </a>
             </div>
           </section>
